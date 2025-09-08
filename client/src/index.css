@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240 10% 5%);
+  --foreground: hsl(240 5% 90%);
+  --card: hsl(240 15% 8%);
+  --card-foreground: hsl(240 5% 85%);
+  --popover: hsl(240 15% 8%);
+  --popover-foreground: hsl(240 5% 85%);
+  --primary: hsl(262 83% 58%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(190 84% 43%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 15% 12%);
+  --muted-foreground: hsl(240 5% 64%);
+  --accent: hsl(22 92% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(240 15% 15%);
+  --input: hsl(240 15% 15%);
+  --ring: hsl(262 83% 58%);
+  --chart-1: hsl(262 83% 58%);
+  --chart-2: hsl(190 84% 43%);
+  --chart-3: hsl(22 92% 50%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(240 15% 8%);
+  --sidebar-foreground: hsl(240 5% 85%);
+  --sidebar-primary: hsl(262 83% 58%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 15% 12%);
+  --sidebar-accent-foreground: hsl(262 83% 58%);
+  --sidebar-border: hsl(240 15% 15%);
+  --sidebar-ring: hsl(262 83% 58%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(262 83% 58% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(262 83% 58% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(262 83% 58% / 0.00), 0px 1px 2px -1px hsl(262 83% 58% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(262 83% 58% / 0.00), 0px 1px 2px -1px hsl(262 83% 58% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(262 83% 58% / 0.00), 0px 2px 4px -1px hsl(262 83% 58% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(262 83% 58% / 0.00), 0px 4px 6px -1px hsl(262 83% 58% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(262 83% 58% / 0.00), 0px 8px 10px -1px hsl(262 83% 58% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(262 83% 58% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(240 10% 5%);
+  --foreground: hsl(240 5% 90%);
+  --card: hsl(240 15% 8%);
+  --card-foreground: hsl(240 5% 85%);
+  --popover: hsl(240 15% 8%);
+  --popover-foreground: hsl(240 5% 85%);
+  --primary: hsl(262 83% 58%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(190 84% 43%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 15% 12%);
+  --muted-foreground: hsl(240 5% 64%);
+  --accent: hsl(22 92% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(240 15% 15%);
+  --input: hsl(240 15% 15%);
+  --ring: hsl(262 83% 58%);
+  --chart-1: hsl(262 83% 58%);
+  --chart-2: hsl(190 84% 43%);
+  --chart-3: hsl(22 92% 50%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(240 15% 8%);
+  --sidebar-foreground: hsl(240 5% 85%);
+  --sidebar-primary: hsl(262 83% 58%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 15% 12%);
+  --sidebar-accent-foreground: hsl(262 83% 58%);
+  --sidebar-border: hsl(240 15% 15%);
+  --sidebar-ring: hsl(262 83% 58%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-20px) rotate(5deg); 
+  }
+}
+
+@keyframes glow {
+  from { 
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); 
+  }
+  to { 
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); 
+  }
+}
+
+@keyframes gradient {
+  0% { 
+    background-position: 0% 50%; 
+  }
+  50% { 
+    background-position: 100% 50%; 
+  }
+  100% { 
+    background-position: 0% 50%; 
+  }
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(240 10% 5%) 0%, hsl(262 50% 15%) 25%, hsl(240 10% 5%) 50%, hsl(190 40% 15%) 75%, hsl(240 10% 5%) 100%);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.bitcoin-icon {
+  color: #F7931A;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-gradient {
+  animation: gradient 8s ease infinite;
+}
